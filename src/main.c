@@ -44,6 +44,13 @@ void bacaTeks(char *tujuan, int ukuran) {
         tujuan[0] = '\0';
     }
 }
+
+int cariIndexProduk(int idYangDicari) {
+    for(int i = 0; i < nProduk; i++) {
+        if (produk[i].idProduk == idYangDicari) return i;
+    }
+    return -1;
+}
 // (END FUNGSI TAMBAHAN)
 
 
@@ -84,7 +91,61 @@ void tambahProduk() {
 }
 
 void tambahPesanan() {
-    
+    if (nProduk == 0) {
+        printf("\nBelum ada produk yang dimasukkan. Tambahkan produk terlebih dahulu.\n");
+        return;
+    }
+
+    if (nPesanan >= MAX_PESANAN) {
+        printf("\nKapasitas pesanan sudah penuh! (maksimal 50 pesanan)\n");
+        return;
+    }
+
+    printf("\n===== DAFTAR PRODUK TERSEDIA =====\n");
+    printf("ID   Nama Produk        Satuan      Harga Satuan\n");
+    printf("--------------------------------------------------\n");
+    for (int i = 0; i < nProduk; i++) {
+        printf("%-4d %-30s %-15s Rp.%d\n", produk[i].idProduk, produk[i].namaProduk, produk[i].satuanProduk, produk[i].hargaProduk);
+    }
+
+    printf("\n Mencatat pesanan apa? (Masukkan Id Produk): ");
+    int idProduk = bacaAngka();
+    int idxProduk = cariIndexProduk(idProduk);
+    if (idxProduk == -1) {
+        printf("ID produk tidak ditemukan.\n");
+        return;
+    }
+
+    printf("Nama Pelanggan: ");
+    bacaTeks(pesanan[nPesanan].namaPelanggan, sizeof pesanan[nPesanan].namaPelanggan);
+    if (strlen(pesanan[nPesanan].namaPelanggan) == 0) {
+        printf("Nama pelanggan tidak boleh kosong\n");
+        return;
+    }
+
+    printf("Jumlah Pesanan (%s): ", produk[idxProduk].satuanProduk);
+    int jumlahYangInginDipesan = bacaAngka();
+    if (jumlahYangInginDipesan <= 0) {
+        printf("Jumlah pesanan harus lebih dari 0.\n");
+        return;
+    }
+
+    int idBaru;
+    if (nPesanan == 0) {
+        idBaru = 1001;
+    } else {
+        idBaru = pesanan[nPesanan - 1].idPesanan + 1;
+    }
+
+    pesanan[nPesanan].idPesanan = idBaru;
+    pesanan[nPesanan].idProduk = produk[idxProduk].idProduk;
+    pesanan[nPesanan].jumlahPesanan = jumlahYangInginDipesan;  
+    pesanan[nPesanan].totalHargaPesanan = jumlahYangInginDipesan * produk[idxProduk].hargaProduk;
+    pesanan[nPesanan].statusPesanan = 0;
+
+    produk[idxProduk].jumlahDipesan++;   // data untuk sorting terlaris
+    nPesanan++;                          // pesanan resmi tersimpan
+    // lalu printf pesan berhasil
 }
 
 void tampilkanDataPesanan() {
