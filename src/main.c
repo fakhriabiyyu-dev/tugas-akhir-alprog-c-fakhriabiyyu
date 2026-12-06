@@ -69,11 +69,15 @@ void tambahProduk() {
         return;
     }
 
-    printf("Satuan (pcs/lembar/meter): ");
-    bacaTeks(produk[nProduk].satuanProduk, sizeof produk[nProduk].satuanProduk);
-    if(strlen(produk[nProduk].satuanProduk) == 0) {
-        printf("Satuan produk tidak boleh kosong\n");
-        return;
+    while (1) {
+        printf("Satuan (pcs/lembar/meter): ");
+        bacaTeks(produk[nProduk].satuanProduk, sizeof produk[nProduk].satuanProduk);
+        if (strcmp(produk[nProduk].satuanProduk, "pcs") == 0 ||
+            strcmp(produk[nProduk].satuanProduk, "lembar") == 0 ||
+            strcmp(produk[nProduk].satuanProduk, "meter") == 0) {
+            break;
+        }
+        printf("Satuan tidak valid. Pilih salah satu: pcs, lembar, meter.\n");
     }
 
     printf("Harga satuan (Rp):");
@@ -101,11 +105,15 @@ void tambahPesanan() {
         return;
     }
 
-    printf("\n===== DAFTAR PRODUK TERSEDIA =====\n");
-    printf("ID   Nama Produk        Satuan      Harga Satuan\n");
-    printf("--------------------------------------------------\n");
+    printf("\n========================= DAFTAR PRODUK TERSEDIA =========================\n");
+    printf("%-4s %-30s %-15s %s\n", "ID", "Nama Produk", "Satuan", "Harga Satuan");
+    printf("------------------------------------------------------------------------\n");
     for (int i = 0; i < nProduk; i++) {
-        printf("%-4d %-30s %-15s Rp.%d\n", produk[i].idProduk, produk[i].namaProduk, produk[i].satuanProduk, produk[i].hargaProduk);
+        printf("%-4d %-30s %-15s Rp.%d\n", 
+            produk[i].idProduk, 
+            produk[i].namaProduk, 
+            produk[i].satuanProduk, 
+            produk[i].hargaProduk);
     }
 
     printf("\n Mencatat pesanan apa? (Masukkan Id Produk): ");
@@ -149,7 +157,36 @@ void tambahPesanan() {
 }
 
 void tampilkanDataPesanan() {
+    if (nPesanan == 0) {
+        printf("\nAnda belum memiliki pesanan apapun hari ini.\n");
+        return;
+    }
 
+    int totalOmzet = 0;
+    int jmlMenunggu = 0;
+    int jmlSiap = 0;
+
+    printf("\n=== DAFTAR PESANAN PERCETAKAN ===\n");
+    printf("%-5s %-15s %-16s %-12s %-13s %-14s %s\n",
+           "ID", "Pelanggan", "Produk", "Jumlah", "Harga Satuan", "Total Harga", "Status");
+    printf("-----------------------------------------------------------------------------------------------\n");
+
+    for (int i = 0; i < nPesanan; i++) {
+        cetakBarisPesanan(i);
+        totalOmzet += pesanan[i].totalHargaPesanan;
+        if (pesanan[i].statusPesanan == 0) {
+            jmlMenunggu++;
+        } else {
+            jmlSiap++;
+        }
+    }
+
+    printf("-----------------------------------------------------------------------------------------------\n");
+    printf("=== REKAPITULASI PESANAN ===\n");
+    printf("Total Pesanan   : %d pesanan\n", nPesanan);
+    printf("Menunggu dibuat : %d pesanan\n", jmlMenunggu);
+    printf("Siap diambil    : %d pesanan\n", jmlSiap);
+    printf("Total Omzet     : Rp %d\n", totalOmzet);
 }
 
 void ubahStatusPesanan() {
