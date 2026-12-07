@@ -89,8 +89,37 @@ void tampilkanDaftarPesanan(int idx) {
            pesanan[idx].totalHargaPesanan,
            namaStatus(pesanan[idx].statusPesanan));
 }
-
 // (END FUNGSI TAMBAHAN)
+
+// (START DATA DUMMY)
+void dataDummy() {
+    // 5 Data Produk Contoh
+    Produk contohProd[5] = {
+        {1, "Stiker Vinyl", "pcs", 5000, 2},
+        {2, "Brosur A5", "lembar", 1500, 1},
+        {3, "Spanduk Banner", "meter", 30000, 1},
+        {4, "Kartu Nama", "box", 35000, 1},
+        {5, "Undangan Lipat", "pcs", 4000, 0}
+    };
+    for (int i = 0; i < 5; i++) {
+        produk[i] = contohProd[i];
+    }
+    nProduk = 5;
+
+    // 5 Data Pesanan Contoh
+    Pesanan contohPes[5] = {
+        {1001, "Budi Santoso", 1, 10, 50000, 1},
+        {1002, "Siti Aminah", 2, 100, 150000, 0},
+        {1003, "Andi Wijaya", 3, 3, 90000, 0},
+        {1004, "Budi Santoso", 4, 2, 70000, 1},
+        {1005, "Rina Marlina", 1, 20, 100000, 0}
+    };
+    for (int i = 0; i < 5; i++) {
+        pesanan[i] = contohPes[i];
+    }
+    nPesanan = 5;
+}
+// (END DATA DUMMY)
 
 
 // (START FUNGSI UTAMA)
@@ -340,6 +369,7 @@ void searchingPesananPelanggan() {
 // (END FUNGSI UTAMA)
 
 int main() {
+    dataDummy();
     int pilih;
 
     do {
