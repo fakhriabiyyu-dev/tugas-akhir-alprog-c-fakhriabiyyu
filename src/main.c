@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 #define MAX_PRODUK 20
 #define MAX_PESANAN 50
@@ -52,7 +53,13 @@ int cariIndexProduk(int idYangDicari) {
     return -1;
 }
 
-// Mengubah kode status (0/1) menjadi teks
+void keHurufKecil(char *s) {
+    for (int i = 0; s[i]; i++) {
+        s[i] = tolower((unsigned char)s[i]);
+    }
+}
+
+// Mengubah status pesanan
 const char* namaStatus(int status) {
     if (status == 1) return "Siap diambil";
     return "Menunggu dibuat";
@@ -86,7 +93,7 @@ void tampilkanDaftarPesanan(int idx) {
 // (END FUNGSI TAMBAHAN)
 
 
-// Fungsi Utama 
+// (START FUNGSI UTAMA)
 
 void tambahProduk() {
     if (nProduk >= MAX_PRODUK) {
@@ -261,12 +268,76 @@ void ubahStatusPesanan() {
 }
 
 void sortingProdukTerlaris() {
+    if (nProduk == 0) {
+        printf("\nBelum ada produk yang dimasukkan.\n");
+        return;
+    }
 
+    // Algoritma Insertion Sort (dari jumlahDipesan terbesar ke terkecil)
+    for (int i = 1; i < nProduk; i++) {
+        Produk kunci = produk[i];
+        int j = i - 1;
+        while (j >= 0 && produk[j].jumlahDipesan < kunci.jumlahDipesan) {
+            produk[j + 1] = produk[j];
+            j--;
+        }
+        produk[j + 1] = kunci;
+    }
+
+    printf("\n=== PERINGKAT PRODUK TERLARIS ===\n");
+    printf("%-4s %-5s %-20s %-12s %-15s %s\n",
+           "No", "ID", "Nama Produk", "Satuan", "Harga Satuan", "Jumlah Dipesan");
+    printf("-------------------------------------------------------------------------\n");
+    for (int i = 0; i < nProduk; i++) {
+        printf("%-4d %-5d %-20s %-12s Rp %-12d %d kali\n",
+               i + 1,
+               produk[i].idProduk,
+               produk[i].namaProduk,
+               produk[i].satuanProduk,
+               produk[i].hargaProduk,
+               produk[i].jumlahDipesan);
+    }
 }
 
 void searchingPesananPelanggan() {
-    
+    if (nPesanan == 0) {
+        printf("\nAnda belum memiliki pesanan apapun hari ini.\n");
+        return;
+    }
+
+    char kunci[30], salinanNama[30];
+    printf("\n=== CARI PESANAN PELANGGAN ===\n");
+    printf("Masukkan nama pelanggan yang ingin dicari: ");
+    bacaTeks(kunci, sizeof kunci);
+
+    if (strlen(kunci) == 0) {
+        printf("Kata kunci pencarian tidak boleh kosong.\n");
+        return;
+    }
+    keHurufKecil(kunci);
+
+    int ditemukan = 0;
+    printf("\nHasil pencarian untuk '%s':\n", kunci);
+    printf("%-5s %-15s %-16s %-12s %-13s %-14s %s\n",
+           "ID", "Pelanggan", "Produk", "Jumlah", "Harga Satuan", "Total Harga", "Status");
+    printf("-----------------------------------------------------------------------------------------------\n");
+
+    // Sequential Search: periksa satu per satu dari indeks 0 sampai akhir
+    for (int i = 0; i < nPesanan; i++) {
+        strcpy(salinanNama, pesanan[i].namaPelanggan);
+        keHurufKecil(salinanNama);
+
+        if (strstr(salinanNama, kunci) != NULL) {
+            tampilkanDaftarPesanan(i);
+            ditemukan = 1;
+        }
+    }
+
+    if (!ditemukan) {
+        printf("Pesanan dengan nama yang mendekati '%s' tidak ditemukan.\n", kunci);
+    }
 }
+// (END FUNGSI UTAMA)
 
 int main() {
     int pilih;
