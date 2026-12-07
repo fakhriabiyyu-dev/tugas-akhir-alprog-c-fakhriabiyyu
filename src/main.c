@@ -51,10 +51,43 @@ int cariIndexProduk(int idYangDicari) {
     }
     return -1;
 }
+
+// Mengubah kode status (0/1) menjadi teks
+const char* namaStatus(int status) {
+    if (status == 1) return "Siap diambil";
+    return "Menunggu dibuat";
+}
+
+void tampilkanDaftarPesanan(int idx) {
+    int idxProd = cariIndexProduk(pesanan[idx].idProduk);
+    char namaProd[30] = "Tidak diketahui";
+    char satuanProd[15] = "-";
+    int hargaSatuan = 0;
+
+    if (idxProd != -1) {
+        strcpy(namaProd, produk[idxProd].namaProduk);
+        strcpy(satuanProd, produk[idxProd].satuanProduk);
+        hargaSatuan = produk[idxProd].hargaProduk;
+    }
+
+    char infoJumlah[25];
+    sprintf(infoJumlah, "%d %s", pesanan[idx].jumlahPesanan, satuanProd);
+
+    printf("%-5d %-15s %-16s %-12s Rp %-10d Rp %-11d %s\n",
+           pesanan[idx].idPesanan,
+           pesanan[idx].namaPelanggan,
+           namaProd,
+           infoJumlah,
+           hargaSatuan,
+           pesanan[idx].totalHargaPesanan,
+           namaStatus(pesanan[idx].statusPesanan));
+}
+
 // (END FUNGSI TAMBAHAN)
 
 
 // Fungsi Utama 
+
 void tambahProduk() {
     if (nProduk >= MAX_PRODUK) {
         printf("\nKapasitas produk hanya mencapai 20 saja!");
@@ -116,7 +149,7 @@ void tambahPesanan() {
             produk[i].hargaProduk);
     }
 
-    printf("\n Mencatat pesanan apa? (Masukkan Id Produk): ");
+    printf("\nMencatat pesanan apa? (Masukkan Id Produk): ");
     int idProduk = bacaAngka();
     int idxProduk = cariIndexProduk(idProduk);
     if (idxProduk == -1) {
@@ -172,7 +205,7 @@ void tampilkanDataPesanan() {
     printf("-----------------------------------------------------------------------------------------------\n");
 
     for (int i = 0; i < nPesanan; i++) {
-        cetakBarisPesanan(i);
+        tampilkanDaftarPesanan(i);
         totalOmzet += pesanan[i].totalHargaPesanan;
         if (pesanan[i].statusPesanan == 0) {
             jmlMenunggu++;
@@ -190,7 +223,41 @@ void tampilkanDataPesanan() {
 }
 
 void ubahStatusPesanan() {
+    if (nPesanan == 0) {
+        printf("\nAnda belum memiliki pesanan apapun hari ini.\n");
+        return;
+    }
 
+    printf("\n=== UBAH STATUS PESANAN ===\n");
+    printf("Masukkan ID Pesanan (contoh: 1001): ");
+    int idCari = bacaAngka();
+
+    int idx = -1;
+    for (int i = 0; i < nPesanan; i++) {
+        if (pesanan[i].idPesanan == idCari) {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx == -1) {
+        printf("Pesanan dengan ID %d tidak ditemukan.\n", idCari);
+        return;
+    }
+
+    printf("Pesanan ditemukan: %s (Status saat ini: %s)\n",
+           pesanan[idx].namaPelanggan, namaStatus(pesanan[idx].statusPesanan));
+    printf("Pilih status baru (0 = Menunggu dibuat, 1 = Siap diambil): ");
+    int statusBaru = bacaAngka();
+
+    if (statusBaru != 0 && statusBaru != 1) {
+        printf("Pilihan status tidak valid.\n");
+        return;
+    }
+
+    pesanan[idx].statusPesanan = statusBaru;
+    printf("Status pesanan ID %d berhasil diubah menjadi '%s'.\n",
+           idCari, namaStatus(statusBaru));
 }
 
 void sortingProdukTerlaris() {
