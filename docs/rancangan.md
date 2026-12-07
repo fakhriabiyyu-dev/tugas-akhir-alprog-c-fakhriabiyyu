@@ -2,7 +2,7 @@
 
 ## 1. Alur Program (Flowchart)
 
-![Flowchart alur program](flowchart.png)
+![Flowchart alur program](flowchart.drawio.png)
 
 Program menampilkan menu utama secara berulang dan membaca pilihan pengguna dengan `bacaAngka()`. Setiap pilihan (1 sampai 6) memanggil satu fungsi utama, sedangkan pilihan yang tidak valid (termasuk huruf) menampilkan pesan kesalahan lalu kembali ke menu. Perulangan berhenti hanya ketika pengguna memilih 0 (Keluar).
 
