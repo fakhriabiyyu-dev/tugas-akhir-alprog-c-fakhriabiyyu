@@ -98,7 +98,7 @@ void dataDummy() {
         {1, "Stiker Vinyl", "pcs", 5000, 2},
         {2, "Brosur A5", "lembar", 1500, 1},
         {3, "Spanduk Banner", "meter", 30000, 1},
-        {4, "Kartu Nama", "box", 35000, 1},
+        {4, "Kartu Nama", "pcs", 35000, 1},
         {5, "Undangan Lipat", "pcs", 4000, 0}
     };
     for (int i = 0; i < 5; i++) {
@@ -126,15 +126,15 @@ void dataDummy() {
 
 void tambahProduk() {
     if (nProduk >= MAX_PRODUK) {
-        printf("\nKapasitas produk hanya mencapai 20 saja!");
+        printf("\nKapasitas produk hanya mencapai 20 saja!\n");
         return;
     }
 
-    printf("========== TAMBAH PRODUK ==========\n");
+    printf("\n========== TAMBAH PRODUK ==========\n");
     printf("Nama Produk: ");
     bacaTeks(produk[nProduk].namaProduk, sizeof produk[nProduk].namaProduk);
     if(strlen(produk[nProduk].namaProduk) == 0) {
-        printf("Nama produk tidak boleh kosong\n");
+        printf("Nama produk tidak boleh kosong.\n");
         return;
     }
 
@@ -149,10 +149,10 @@ void tambahProduk() {
         printf("Satuan tidak valid. Pilih salah satu: pcs, lembar, meter.\n");
     }
 
-    printf("Harga satuan (Rp):");
+    printf("Harga satuan (Rp): ");
     produk[nProduk].hargaProduk = bacaAngka();
     if (produk[nProduk].hargaProduk <= 0) {
-        printf("Harga produk harus lebih daripada 0 (dan berupa angka)\n");
+        printf("Harga produk harus lebih daripada 0 (dan berupa angka).\n");
         return;
     }
 
@@ -160,7 +160,13 @@ void tambahProduk() {
     produk[nProduk].jumlahDipesan = 0;
     nProduk++;
     
-    printf("Produk '%s' berhasil ditambahkan dengan ID %d.\n", produk[nProduk - 1].namaProduk, produk[nProduk - 1].idProduk);
+    printf("\n[BERHASIL] Produk baru berhasil ditambahkan!\n");
+    printf("----------------------------------------\n");
+    printf("ID Produk    : %d\n", produk[nProduk - 1].idProduk);
+    printf("Nama Produk  : %s\n", produk[nProduk - 1].namaProduk);
+    printf("Satuan       : %s\n", produk[nProduk - 1].satuanProduk);
+    printf("Harga Satuan : Rp %d\n", produk[nProduk - 1].hargaProduk);
+    printf("----------------------------------------\n");
 }
 
 void tambahPesanan() {
@@ -178,7 +184,7 @@ void tambahPesanan() {
     printf("%-4s %-30s %-15s %s\n", "ID", "Nama Produk", "Satuan", "Harga Satuan");
     printf("------------------------------------------------------------------------\n");
     for (int i = 0; i < nProduk; i++) {
-        printf("%-4d %-30s %-15s Rp.%d\n", 
+        printf("%-4d %-30s %-15s Rp %d\n", 
             produk[i].idProduk, 
             produk[i].namaProduk, 
             produk[i].satuanProduk, 
@@ -196,7 +202,7 @@ void tambahPesanan() {
     printf("Nama Pelanggan: ");
     bacaTeks(pesanan[nPesanan].namaPelanggan, sizeof pesanan[nPesanan].namaPelanggan);
     if (strlen(pesanan[nPesanan].namaPelanggan) == 0) {
-        printf("Nama pelanggan tidak boleh kosong\n");
+        printf("Nama pelanggan tidak boleh kosong.\n");
         return;
     }
 
@@ -222,7 +228,15 @@ void tambahPesanan() {
 
     produk[idxProduk].jumlahDipesan++;   // data untuk sorting terlaris
     nPesanan++;                          // pesanan resmi tersimpan
-    // lalu printf pesan berhasil
+
+    printf("\n[BERHASIL] Pesanan baru berhasil dicatat!\n");
+    printf("----------------------------------------\n");
+    printf("ID Pesanan   : %d\n", pesanan[nPesanan - 1].idPesanan);
+    printf("Pelanggan    : %s\n", pesanan[nPesanan - 1].namaPelanggan);
+    printf("Produk       : %s (%d %s)\n", produk[idxProduk].namaProduk, jumlahYangInginDipesan, produk[idxProduk].satuanProduk);
+    printf("Total Harga  : Rp %d\n", pesanan[nPesanan - 1].totalHargaPesanan);
+    printf("Status       : %s\n", namaStatus(pesanan[nPesanan - 1].statusPesanan));
+    printf("----------------------------------------\n");
 }
 
 void tampilkanDataPesanan() {
@@ -292,8 +306,8 @@ void ubahStatusPesanan() {
     }
 
     pesanan[idx].statusPesanan = statusBaru;
-    printf("Status pesanan ID %d berhasil diubah menjadi '%s'.\n",
-           idCari, namaStatus(statusBaru));
+    printf("\n[BERHASIL] Status pesanan ID %d (%s) berhasil diubah menjadi '%s'.\n",
+           idCari, pesanan[idx].namaPelanggan, namaStatus(statusBaru));
 }
 
 void sortingProdukTerlaris() {
@@ -326,6 +340,9 @@ void sortingProdukTerlaris() {
                produk[i].hargaProduk,
                produk[i].jumlahDipesan);
     }
+    printf("-------------------------------------------------------------------------\n");
+    printf("[INFO] Produk terlaris saat ini: %s (dipesan %d kali).\n",
+           produk[0].namaProduk, produk[0].jumlahDipesan);
 }
 
 void searchingPesananPelanggan() {
@@ -358,12 +375,15 @@ void searchingPesananPelanggan() {
 
         if (strstr(salinanNama, kunci) != NULL) {
             tampilkanDaftarPesanan(i);
-            ditemukan = 1;
+            ditemukan++;
         }
     }
 
-    if (!ditemukan) {
-        printf("Pesanan dengan nama yang mendekati '%s' tidak ditemukan.\n", kunci);
+    printf("-----------------------------------------------------------------------------------------------\n");
+    if (ditemukan == 0) {
+        printf("[INFO] Pesanan dengan nama yang mendekati '%s' tidak ditemukan.\n", kunci);
+    } else {
+        printf("[BERHASIL] Ditemukan %d pesanan untuk kata kunci '%s'.\n", ditemukan, kunci);
     }
 }
 // (END FUNGSI UTAMA)
@@ -371,6 +391,11 @@ void searchingPesananPelanggan() {
 int main() {
     dataDummy();
     int pilih;
+
+    printf("===================================================\n");
+    printf("       SISTEM MANAJEMEN PESANAN PERCETAKAN         \n");
+    printf(" [INFO] %d produk dan %d pesanan awal telah dimuat.\n", nProduk, nPesanan);
+    printf("===================================================\n");
 
     do {
         printf("\n-- Pilih Menu --");
@@ -399,4 +424,4 @@ int main() {
     } while (pilih != 0);
 
     return 0;
-}   
+}
