@@ -11,7 +11,7 @@ typedef struct {
     char namaProduk[30];
     char satuanProduk[15];
     int hargaProduk;
-    int jumlahDipesan;
+    int jumlahDipesan; 
 } Produk;
 
 typedef struct {
