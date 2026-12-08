@@ -123,7 +123,6 @@ void dataDummy() {
 
 
 // (START FUNGSI UTAMA)
-
 void tambahProduk() {
     if (nProduk >= MAX_PRODUK) {
         printf("\nKapasitas produk hanya mencapai 20 saja!\n");
