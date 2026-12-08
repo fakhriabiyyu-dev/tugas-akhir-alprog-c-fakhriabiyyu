@@ -111,7 +111,7 @@ ID    Pelanggan       Produk           Jumlah       Harga Satuan  Total Harga   
 - Aplikasi berjalan melalui antarmuka terminal (CLI) tanpa antarmuka grafis (GUI), koneksi internet, basis data eksternal, penyimpanan permanen ke berkas, maupun pencetakan struk nota fisik.
 - Data disimpan sementara di memori (`array of struct` berkapasitas maksimal `20` produk dan `50` pesanan) selama program berjalan dan akan kembali ke data awal (`dataDummy()`) saat program dijalankan ulang.
 - Satu transaksi pesanan hanya mencatat satu jenis produk, dan program tidak mencakup fitur hapus data maupun edit data selain status pesanan.
-
+- Pembacaan input pada bacaTeks() dan bacaAngka() mengandalkan fgets() berdasarkan ukuran array penampung tanpa mekanisme pengosongan sisa karakter (flushing) pada stdin. Apabila masukan pengguna melebihi batas panjang karakter yang ditentukan, sisa karakter di buffer akan terbawa masuk ke proses pembacaan input selanjutnya.
 ### Sumber Pustaka / Kode yang Digunakan
 
 - `<stdio.h>`, `<string.h>`, `<ctype.h>` (pustaka standar bahasa C untuk operasi input/output, manipulasi string, dan konversi karakter).
