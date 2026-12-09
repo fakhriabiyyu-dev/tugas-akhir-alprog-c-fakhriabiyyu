@@ -45,7 +45,7 @@
 Buka terminal pada folder utama proyek, lalu jalankan perintah berikut:
 
 ```powershell
-gcc src/main.c -o program.exe -Wall -Wextra
+gcc src/main.c -o program -Wall -Wextra
 
 ```
 
@@ -54,7 +54,7 @@ gcc src/main.c -o program.exe -Wall -Wextra
 Setelah proses kompilasi berhasil, jalankan program melalui terminal dengan perintah:
 
 ```powershell
-.\program.exe
+.\program
 
 ```
 
